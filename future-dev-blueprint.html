@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Blueprint for Developing in the Future Workplace</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ---- Base ---- */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #2b2a66 0, #050314 55%, #020008 100%);
+      color: #f9f5ff;
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* ---- Vaporwave Grid Background ---- */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.18;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(to top, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mix-blend-mode: screen;
+      z-index: -1;
+    }
+
+    /* ---- Layout ---- */
+    .page {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 32px 20px 48px;
+    }
+
+    /* ---- Card + Glassmorphism ---- */
+    .card {
+      background: rgba(5, 5, 30, 0.86);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow:
+        0 0 0 1px rgba(142, 85, 255, 0.25),
+        0 24px 60px rgba(0, 0, 0, 0.8);
+      padding: 24px 22px;
+      backdrop-filter: blur(16px);
+    }
+
+    .card + .card {
+      margin-top: 20px;
+    }
+
+    /* ---- Hero ---- */
+    header.hero {
+      position: relative;
+      text-align: left;
+      margin-bottom: 32px;
+    }
+
+    .hero-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.3em;
+      font-size: 10px;
+      color: #ffc6ff;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(120deg, #ff8cf7, #ffd26f, #7cf8ff);
+      -webkit-background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 18px rgba(255, 143, 247, 0.7);
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      color: #d1ccff;
+      max-width: 640px;
+      font-size: 15px;
+      opacity: 0.92;
+    }
+
+    .hero-tagline {
+      margin-top: 16px;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #83ffe6;
+    }
+
+    /* ---- Pill / Label ---- */
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .pill {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.12), transparent 55%);
+    }
+
+    /* ---- Section Titles ---- */
+    h2.section-title {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #fdf2ff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #ffb3f1;
+      margin-bottom: 8px;
+    }
+
+    p.lead {
+      font-size: 14px;
+      color: #e3ddff;
+      margin-bottom: 12px;
+    }
+
+    /* ---- Grid of Pillars ---- */
+    .pillar-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .pillar-card {
+      position: relative;
+      padding: 18px 16px 16px;
+      border-radius: 16px;
+      background: radial-gradient(circle at top left, rgba(255, 143, 247, 0.2), rgba(13, 13, 37, 0.96));
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.75);
+    }
+
+    .pillar-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #ffe6ff;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+
+    .pillar-title {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .pillar-body {
+      font-size: 13px;
+      color: #f7f2ff;
+      opacity: 0.94;
+      margin-bottom: 8px;
+    }
+
+    .pillar-meta {
+      font-size: 11px;
+      color: #b3adff;
+    }
+
+    /* ---- Two-column layouts ---- */
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+
+    @media (max-width: 800px) {
+      .split {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* ---- Lists ---- */
+    ul {
+      padding-left: 16px;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    .subheading {
+      font-size: 13px;
+      font-weight: 600;
+      color: #ffe3ff;
+      margin-top: 8px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+
+    /* ---- Timeline ---- */
+    .timeline {
+      margin-top: 6px;
+      border-left: 2px solid rgba(255, 255, 255, 0.22);
+      padding-left: 12px;
+    }
+
+    .timeline-item {
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -13px;
+      top: 3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff8cf7, #7cf8ff);
+      box-shadow: 0 0 12px rgba(255, 143, 247, 0.8);
+    }
+
+    .timeline-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #ffcbf7;
+      margin-bottom: 1px;
+    }
+
+    .timeline-body {
+      font-size: 13px;
+      color: #f7f2ff;
+    }
+
+    /* ---- Footer ---- */
+    footer {
+      margin-top: 26px;
+      font-size: 11px;
+      color: #a0a0ff;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 12px;
+    }
+
+    .footer-tag {
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #ffb0e6;
+    }
+  </style>
+</head>
+<body>
+  <div class="grid-overlay"></div>
+
+  <div class="page">
+    <header class="hero card">
+      <div class="hero-eyebrow">Future-friendly engineering</div>
+      <h1 class="hero-title">Blueprint for Developing in the Future Workplace</h1>
+      <p class="hero-subtitle">
+        AI doesn’t erase engineering jobs. It reshapes them. The work that
+        survives—and becomes more valuable—is the work nobody can outsource
+        to a model: understanding, framing, and steering.
+      </p>
+      <p class="hero-tagline">
+        From “typing code” to “shaping systems”
+      </p>
+      <div class="pill-row">
+        <div class="pill">Elixir &amp; Phoenix Mindset</div>
+        <div class="pill">AI-accelerated, Human-directed</div>
+        <div class="pill">For Teams &amp; Companies</div>
+      </div>
+    </header>
+
+    <!-- Section: Six Categories -->
+    <section class="card">
+      <div class="section-kicker">The work that doesn’t go away</div>
+      <h2 class="section-title">6 Core Activities of Future-Proof Engineering</h2>
+      <p class="lead">
+        Almost everything an LLM can do cheaply will eventually feel like a commodity:
+        typing boilerplate, wiring endpoints, filling in tests from patterns.
+        What remains rare (and therefore valuable) are the judgment calls
+        that shape what gets built at all.
+      </p>
+      <p class="lead">
+        Here’s a six-part lens for how companies can look at their engineers and
+        themselves differently. This is the work humans keep—and where AI becomes a tool,
+        not a threat.
+      </p>
+
+      <div class="pillar-grid">
+        <!-- 1 Understanding the Problem -->
+        <article class="pillar-card">
+          <div class="pillar-tag">Pillar 1</div>
+          <div class="pillar-title">Understanding the Problem</div>
+          <p class="pillar-body">
+            Turning messy reality into a crisp, solvable problem. This is the move
+            from “we need AI” to “we need to shorten checkout time by 40% for
+            first-time buyers,” or “we need to make spec writing feel like flow,
+            not friction.”
+          </p>
+          <p class="pillar-meta">
+            Humans: read the room, feel the stakes, ask the uncomfortable questions.<br/>
+            AI: summarize inputs, explore scenarios, surface blind spots.
+          </p>
+        </article>
+
+        <!-- 2 Tuning Requirements -->
+        <article class="pillar-card">
+          <div class="pillar-tag">Pillar 2</div>
+          <div class="pillar-title">Tuning Requirements</div>
+          <p class="pillar-body">
+            Turning that problem into clear, realistic, negotiable requirements.
+            This is where you trade “everything at once” for “these 3 outcomes this
+            quarter, in this order.”
+          </p>
+          <p class="pillar-meta">
+            Humans: set constraints, decide what “good” means, choose trade-offs.<br/>
+            AI: propose variations, compare options, stress-test assumptions.
+          </p>
+        </article>
+
+        <!-- 3 Deciding on Architecture -->
+        <article class="pillar-card">
+          <div class="pillar-tag">Pillar 3</div>
+          <div class="pillar-title">Deciding on Architecture</div>
+          <p class="pillar-body">
+            Choosing the shape of the system: Phoenix contexts, boundaries, data flow,
+            ownership. This is “what talks to what, and why” rather than “which
+            endpoint returns JSON.”
+          </p>
+          <p class="pillar-meta">
+            Humans: define boundaries, map responsibilities, pick failure modes.<br/>
+            AI: generate options, prototype diagrams, enumerate risks.
+          </p>
+        </article>
+
+        <!-- 4 Designing Individual Modules -->
+        <article class="pillar-card">
+          <div class="pillar-tag">Pillar 4</div>
+          <div class="pillar-title">Designing Individual Modules</div>
+          <p class="pillar-body">
+            Inside those boundaries: the shape of a context, a schema, a process.
+            Which responsibilities live together, which are separated, what the
+            public API looks like.
+          </p>
+          <p class="pillar-meta">
+            Humans: protect cohesion, keep modules understandable, hold the line on
+            boundaries.<br/>
+            AI: sketch APIs, propose function sets, scaffold Elixir/Phoenix code.
+          </p>
+        </article>
+
+        <!-- 5 Picking Design Patterns -->
+        <article class="pillar-card">
+          <div class="pillar-tag">Pillar 5</div>
+          <div class="pillar-title">Picking Design Patterns</div>
+          <p class="pillar-body">
+            Choosing patterns that match the problem: event-sourcing vs CRUD,
+            supervision trees vs ad-hoc processes, pub/sub vs direct calls. Pattern
+            choice is where you trade simplicity against power.
+          </p>
+          <p class="pillar-meta">
+            Humans: weigh complexity vs. lifespan, team skills, operational cost.<br/>
+            AI: enumerate candidate patterns, compare pros/cons, simulate flows.
+          </p>
+        </article>
+
+        <!-- 6 Working on Test Plans -->
+        <article class="pillar-card">
+          <div class="pillar-tag">Pillar 6</div>
+          <div class="pillar-title">Working on Test Plans</div>
+          <p class="pillar-body">
+            Not just “write tests,” but deciding what must never break, what’s okay
+            to be best-effort, and how we know the system is still doing what the
+            business thinks it does.
+          </p>
+          <p class="pillar-meta">
+            Humans: decide risk tolerance, define critical paths, choose observability.<br/>
+            AI: generate concrete test cases, fuzz inputs, suggest coverage gaps.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Section: Division of Labor -->
+    <section class="card">
+      <div class="section-kicker">From typing to steering</div>
+      <h2 class="section-title">Human / AI Division of Labor</h2>
+
+      <div class="split">
+        <div>
+          <p class="lead">
+            The future workplace isn’t “humans vs AI.” It’s “who owns which part
+            of the loop?” Here’s a simple way to frame it for teams and leaders.
+          </p>
+
+          <div class="subheading">Humans own</div>
+          <ul>
+            <li>The <strong>problem statement</strong> and why it matters.</li>
+            <li>The <strong>constraints</strong>: budget, ethics, time, risk.</li>
+            <li>The <strong>architecture</strong>: context boundaries, contracts, flows.</li>
+            <li><strong>Trade-offs</strong> over time (what we ship now vs later).</li>
+            <li>The <strong>definition of “done”</strong> and what “bad” looks like.</li>
+          </ul>
+
+          <div class="subheading">AI owns</div>
+          <ul>
+            <li>Drafting options faster than humans can brainstorm them.</li>
+            <li>Filling in boilerplate and repetitive structures.</li>
+            <li>Generating code and tests that fit a given spec or context.</li>
+            <li>Surfacing patterns and anomalies from logs, traces, and metrics.</li>
+            <li>Explaining complex flows back in human language.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="subheading">The Principle</div>
+          <p style="font-size:13px; color:#e3ddff; margin-bottom:8px;">
+            If an activity changes the <em>shape of the system</em> or the
+            <em>stakes of the decision</em>, a human must stay in the loop.
+            If it’s filling in detail inside a shape we already trust, AI can take over.
+          </p>
+
+          <div class="subheading">A simple test</div>
+          <p style="font-size:13px; color:#e3ddff;">
+            Ask: “If this goes wrong, who has to apologize?”  
+            If the answer is <em>‘the engineer, the lead, or the company’</em>,
+            that person must be the decision-maker—even if AI did 80% of the typing.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: Daily Blueprint -->
+    <section class="card">
+      <div class="section-kicker">Putting it into motion</div>
+      <h2 class="section-title">A Day in the Life of a Future-Workplace Dev</h2>
+
+      <p class="lead">
+        Here’s a concrete blueprint any team can experiment with. Start small:
+        one feature, one sprint, one Phoenix context at a time.
+      </p>
+
+      <div class="timeline">
+        <!-- Step 1 -->
+        <div class="timeline-item">
+          <div class="timeline-label">Step 1 — Understand the problem</div>
+          <div class="timeline-body">
+            Talk to stakeholders like a counselor, not a ticket machine. Capture
+            pains, constraints, and success criteria in plain language.  
+            Use AI to summarize interviews and highlight patterns, but trust
+            your gut about what actually hurts.
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="timeline-item">
+          <div class="timeline-label">Step 2 — Tune requirements</div>
+          <div class="timeline-body">
+            Turn the stories into ranked, negotiable requirements. Decide what is
+            <strong>must-have</strong>, <strong>nice-to-have</strong>, and
+            <strong>not now</strong>. Let AI propose alternative scopes and
+            check for contradictions or hidden assumptions.
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="timeline-item">
+          <div class="timeline-label">Step 3 — Choose architecture & contexts</div>
+          <div class="timeline-body">
+            Sketch the Phoenix context map: which domains exist, who owns which data,
+            and how they talk. Keep contexts small and meaningful.  
+            You can ask AI for variations (“what if Billing is its own context?”),
+            but a human decides which shape matches the business.
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="timeline-item">
+          <div class="timeline-label">Step 4 — Design modules & patterns</div>
+          <div class="timeline-body">
+            Inside each context, define the public API and pick patterns:
+            supervision trees, processes, schemas, changesets.  
+            Use AI to generate candidate modules and pattern examples, then edit
+            ruthlessly. Coherence beats cleverness.
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="timeline-item">
+          <div class="timeline-label">Step 5 — Draft code & tests with AI</div>
+          <div class="timeline-body">
+            Now hand the well-shaped problem to AI. Let it propose code, tests, and
+            documentation within the constraints you’ve set.  
+            Treat AI like a fast junior who writes a lot: you review, refactor, and
+            enforce the standards and context boundaries.
+          </div>
+        </div>
+
+        <!-- Step 6 -->
+        <div class="timeline-item">
+          <div class="timeline-label">Step 6 — Validate with traces & test plans</div>
+          <div class="timeline-body">
+            Run the system and capture real behavior: logs, traces, Phoenix context
+            flows. Tools like PhireFlight can show you whether runtime behavior
+            matches your mental model.  
+            Update test plans to lock in what you’ve learned: not just “does it work,”
+            but “does it still reflect the original problem we set out to solve?”
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section: What Companies Should Change -->
+    <section class="card">
+      <div class="section-kicker">For leaders & companies</div>
+      <h2 class="section-title">How to Look at Your Engineers Differently</h2>
+      <p class="lead">
+        If you treat engineers as “people who type code,” AI will look like a
+        direct threat. If you treat them as “people who shape systems in
+        reality,” AI becomes leverage, not replacement.
+      </p>
+
+      <div class="split">
+        <div>
+          <div class="subheading">1. Hire for framing, not just syntax</div>
+          <p style="font-size:13px; color:#e3ddff;">
+            Interview for how candidates understand a problem, ask questions,
+            and propose architectures. Tools can write Elixir; humans decide
+            <em>what</em> that Elixir is allowed to mean.
+          </p>
+
+          <div class="subheading">2. Make architecture a visible artifact</div>
+          <p style="font-size:13px; color:#e3ddff;">
+            Context maps, specs, and design docs should be first-class, versioned,
+            and discussed. AI tools should plug into these artifacts, not replace
+            them with vibes in a chat window.
+          </p>
+
+          <div class="subheading">3. Reward test plans & learning loops</div>
+          <p style="font-size:13px; color:#e3ddff;">
+            Don’t just measure output in lines of code or story points.
+            Celebrate robust test plans, observability improvements, and
+            post-incident learning. These are the things that make AI-assisted
+            speed sustainable.
+          </p>
+        </div>
+
+        <div>
+          <div class="subheading">4. Give teams room to pair with AI</div>
+          <p style="font-size:13px; color:#e3ddff;">
+            Let devs experiment with AI-first workflows inside safe boundaries,
+            like well-scoped Phoenix contexts or internal tools. The goal is not
+            to squeeze them, but to expand what one team can safely own.
+          </p>
+
+          <div class="subheading">5. Protect deep focus</div>
+          <p style="font-size:13px; color:#e3ddff;">
+            That “4 hours of intense focus” is where architecture, judgment, and
+            real understanding happen. It will remain rare and valuable.  
+            AI can shrink the busywork around those blocks—but companies have
+            to defend the blocks themselves.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-tag">Blueprint v1.0</div>
+      <div>Designed for a world where <strong>|&gt;</strong> is a mindset, not just an operator.</div>
+      <div>Humans define the system. AI helps build it at speed.</div>
+    </footer>
+  </div>
+</body>
+</html>
