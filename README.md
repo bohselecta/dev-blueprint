@@ -39,7 +39,23 @@ Open `index.html` in any modern web browser. No build system or server required�
 
 ## Deployment
 
-This site can be deployed to:
+### Cloudflare Pages (Recommended)
+
+This site is configured for Cloudflare Pages deployment. See [cloudflare-pages.md](./cloudflare-pages.md) for detailed setup instructions.
+
+**Quick steps:**
+1. Go to [Cloudflare Dashboard](https://dash.cloudflare.com/) → Workers & Pages
+2. Create application → Pages → Connect to Git
+3. Select repository: `bohselecta/dev-blueprint`
+4. Build settings:
+   - Framework preset: None
+   - Build command: (empty)
+   - Build output directory: `/`
+5. Deploy!
+
+### Other Platforms
+
+This site can also be deployed to:
 - GitHub Pages
 - Vercel
 - Netlify
