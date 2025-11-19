@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Future Dev Blueprint</title>
+  <meta name="description" content="Six things humans keep owning when AI helps write the code. A blueprint for future-proof engineering." />
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <main class="page">
+    <!-- Hero Section -->
+    <header id="hero" class="hero card reveal">
+      <div class="hero-eyebrow">Future-friendly engineering</div>
+      <h1 class="hero-title">Future Dev Blueprint</h1>
+      <p class="hero-subtitle">
+        Six things humans keep owning when AI helps write the code.
+      </p>
+      <ul class="hero-bullets">
+        <li>You: frame the problem, set constraints, design the system.</li>
+        <li>AI: draft options, fill in boilerplate, stress-test ideas.</li>
+        <li>Together: ship faster without hollowing out the craft.</li>
+      </ul>
+      <div class="hero-labels">
+        For engineers · For leads · For teams experimenting with AI
+      </div>
+      <a href="#demo" class="cta-button">See the 6-part workflow</a>
+    </header>
+
+    <!-- Six Pillars Section -->
+    <section id="pillars" class="card reveal">
+      <div class="section-kicker">The work that doesn't go away</div>
+      <h2 class="section-title">6 Core Activities of Future-Proof Engineering</h2>
+      <p class="lead">
+        Almost everything an LLM can do cheaply will eventually feel like a commodity:
+        typing boilerplate, wiring endpoints, filling in tests from patterns.
+        What remains rare (and therefore valuable) are the judgment calls
+        that shape what gets built at all.
+      </p>
+      <p class="lead">
+        Here's a six-part lens for how companies can look at their engineers and
+        themselves differently. This is the work humans keep—and where AI becomes a tool,
+        not a threat.
+      </p>
+
+      <div class="pillar-grid">
+        <article class="pillar-card" data-pillar="1" aria-expanded="true">
+          <div class="pillar-tag">Pillar 1</div>
+          <div class="pillar-title">Understand the problem</div>
+          <p class="pillar-summary">Turn "we need AI" into a specific pain you can actually fix.</p>
+          <div class="pillar-detail">
+            <p>Talk to real people. Ask where time, money, or sanity is leaking. Write it down in plain language. AI can summarize interviews, but only you can feel what actually hurts.</p>
+          </div>
+        </article>
+
+        <article class="pillar-card" data-pillar="2" aria-expanded="false">
+          <div class="pillar-tag">Pillar 2</div>
+          <div class="pillar-title">Tune the requirements</div>
+          <p class="pillar-summary">Decide what "good" looks like this quarter, not in a sci-fi future.</p>
+          <div class="pillar-detail">
+            <p>Take the messy wish list and slice it into must-have, nice-to-have, and not-now. Trade scope for focus. Let AI help explore variations, but you choose the bet.</p>
+          </div>
+        </article>
+
+        <article class="pillar-card" data-pillar="3" aria-expanded="false">
+          <div class="pillar-tag">Pillar 3</div>
+          <div class="pillar-title">Decide on architecture</div>
+          <p class="pillar-summary">Choose the shape of the system: contexts, boundaries, data flow.</p>
+          <div class="pillar-detail">
+            <p>Map who owns what. In Phoenix, that's your contexts. Elsewhere, it's services, modules, or bounded contexts. AI can sketch diagrams—but you decide what's allowed to talk to what.</p>
+          </div>
+        </article>
+
+        <article class="pillar-card" data-pillar="4" aria-expanded="false">
+          <div class="pillar-tag">Pillar 4</div>
+          <div class="pillar-title">Design the modules</div>
+          <p class="pillar-summary">Inside each boundary, choose the public API and responsibilities.</p>
+          <div class="pillar-detail">
+            <p>Group behaviors that belong together. Keep data and operations close. Let AI propose function sets, types, and schemas, then trim until a junior can understand it in an afternoon.</p>
+          </div>
+        </article>
+
+        <article class="pillar-card" data-pillar="5" aria-expanded="false">
+          <div class="pillar-tag">Pillar 5</div>
+          <div class="pillar-title">Pick design patterns</div>
+          <p class="pillar-summary">Match patterns to problems instead of cargo-culting whatever's trendy.</p>
+          <div class="pillar-detail">
+            <p>Event-sourcing or plain CRUD? Worker pool or one process per thing? AI can list pros/cons, but only you know the team's skills, appetite for complexity, and how long this system must live.</p>
+          </div>
+        </article>
+
+        <article class="pillar-card" data-pillar="6" aria-expanded="false">
+          <div class="pillar-tag">Pillar 6</div>
+          <div class="pillar-title">Work on test plans</div>
+          <p class="pillar-summary">Decide what must never break and how you'll notice when it does.</p>
+          <div class="pillar-detail">
+            <p>Think in failure stories: what happens if this silently stops working? AI can spit out test cases from your spec, but humans pick the invariants, alerts, and dashboards that matter.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Human vs AI Roles Section -->
+    <section id="roles" class="card reveal">
+      <div class="section-kicker">From typing to steering</div>
+      <h2 class="section-title">Human / AI Division of Labor</h2>
+      
+      <div class="roles-split">
+        <div class="roles-column">
+          <h3 class="roles-title">What humans own</h3>
+          <ul class="roles-list">
+            <li>Framing the problem and why it matters.</li>
+            <li>Choosing constraints: time, risk, ethics, budget.</li>
+            <li>Designing architecture and context boundaries.</li>
+            <li>Making trade-offs over time ("ship now vs perfect later").</li>
+            <li>Defining what "done" and "bad" look like.</li>
+          </ul>
+        </div>
+
+        <div class="roles-column">
+          <h3 class="roles-title">What AI can help with</h3>
+          <ul class="roles-list">
+            <li>Drafting multiple options quickly.</li>
+            <li>Filling in boilerplate code and tests.</li>
+            <li>Generating documentation, diagrams, and examples.</li>
+            <li>Spotting patterns or anomalies in logs and traces.</li>
+            <li>Explaining complex flows back in human language.</li>
+          </ul>
+        </div>
+      </div>
+
+      <blockquote class="roles-caption">
+        Rule of thumb: if this changes the shape of the system or who apologizes when it fails, a human must stay in charge—even if AI typed most of the code.
+      </blockquote>
+    </section>
+
+    <!-- Interactive Demo Section -->
+    <section id="demo" class="card reveal demo-section">
+      <div class="section-kicker">Putting it into motion</div>
+      <h2 class="section-title">Allocate Your Hour</h2>
+      <p class="lead">
+        Most devs say: "AI saves me time, but I still feel overloaded." This demo shows a better question: <em>where</em> do we spend the saved time?
+      </p>
+      <p class="demo-intro">
+        Move the sliders and switches. Watch how the time shifts from low-leverage typing to higher-leverage thinking.
+      </p>
+
+      <div class="demo-controls">
+        <div class="demo-control-group">
+          <label for="time-slider" class="demo-label">Time block</label>
+          <div class="slider-container">
+            <input type="range" id="time-slider" min="30" max="120" step="15" value="60" aria-label="Time block in minutes" />
+            <span class="slider-value" id="time-value">60 min</span>
+          </div>
+        </div>
+
+        <div class="demo-control-group">
+          <label class="demo-label">AI assist</label>
+          <div class="ai-level-buttons" role="group" aria-label="AI assist level">
+            <button type="button" class="ai-level-btn" data-level="none" aria-pressed="false">None</button>
+            <button type="button" class="ai-level-btn active" data-level="medium" aria-pressed="true">Medium</button>
+            <button type="button" class="ai-level-btn" data-level="high" aria-pressed="false">High</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo-visualization">
+        <div class="allocation-bar" role="img" aria-label="Time allocation across six pillars">
+          <div class="bar-segment" data-pillar="1" style="width: 15%;" aria-label="Understand problem: 9 min (15%)">
+            <span class="segment-label">Understand</span>
+          </div>
+          <div class="bar-segment" data-pillar="2" style="width: 12%;" aria-label="Tune requirements: 7 min (12%)">
+            <span class="segment-label">Requirements</span>
+          </div>
+          <div class="bar-segment" data-pillar="3" style="width: 20%;" aria-label="Decide architecture: 12 min (20%)">
+            <span class="segment-label">Architecture</span>
+          </div>
+          <div class="bar-segment" data-pillar="4" style="width: 22%;" aria-label="Design modules: 13 min (22%)">
+            <span class="segment-label">Modules</span>
+          </div>
+          <div class="bar-segment" data-pillar="5" style="width: 10%;" aria-label="Pick patterns: 6 min (10%)">
+            <span class="segment-label">Patterns</span>
+          </div>
+          <div class="bar-segment" data-pillar="6" style="width: 21%;" aria-label="Test plans: 13 min (21%)">
+            <span class="segment-label">Test plans</span>
+          </div>
+        </div>
+
+        <div class="allocation-legend" id="allocation-legend" aria-live="polite">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <p class="demo-summary" id="demo-summary" aria-live="polite">
+        With a bit of AI help, code and test drafting speed up. You can reclaim time for architecture decisions and better test planning.
+      </p>
+    </section>
+
+    <!-- For Companies Section -->
+    <section id="leaders" class="card reveal">
+      <div class="section-kicker">For leaders & companies</div>
+      <h2 class="section-title">How to Look at Your Engineers Differently</h2>
+      <p class="lead">
+        If you treat engineers as "people who type code," AI will look like a
+        direct threat. If you treat them as "people who shape systems in
+        reality," AI becomes leverage, not replacement.
+      </p>
+
+      <div class="leaders-grid">
+        <article class="leader-card">
+          <div class="leader-icon">⚖️</div>
+          <h3 class="leader-title">Hire for framing, not just syntax</h3>
+          <p class="leader-text">
+            When you interview, ask candidates to reshape a vague request into a concrete plan. You can always teach a new library; it's harder to teach "what problem are we really solving?"
+          </p>
+        </article>
+
+        <article class="leader-card">
+          <div class="leader-icon">🧭</div>
+          <h3 class="leader-title">Make architecture visible</h3>
+          <p class="leader-text">
+            Treat context maps, specs, and design docs as living artifacts. AI tools should plug into those, not replace them with vibes in a chat window.
+          </p>
+        </article>
+
+        <article class="leader-card">
+          <div class="leader-icon">⏱</div>
+          <h3 class="leader-title">Protect deep focus</h3>
+          <p class="leader-text">
+            That 3–4 hour block of focused work is where understanding and good judgment show up. Let AI shrink the busywork around it, but defend the block itself.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-left">Future Dev Blueprint v1.0</div>
+      <div class="footer-right">Humans shape the system. AI helps build it at speed.</div>
+    </footer>
+  </main>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
+
